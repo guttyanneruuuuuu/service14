@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+  <meta name="description" content="色であなたの気分を診断！美しいカラーパレットを生成してSNSでシェアしよう。Paletteは色彩心理学に基づいた新しい自分発見ツール。">
+  <meta name="theme-color" content="#6c5ce7">
+  <meta property="og:title" content="Palette - あなたの色を見つける診断">
+  <meta property="og:description" content="色であなたの気分を診断！美しいカラーパレットを生成してシェア">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Palette - あなたの色を見つける診断">
+  <meta name="twitter:description" content="色であなたの気分を診断！美しいカラーパレットを生成してシェア">
+
+  <title>Palette - 色で表現する本当の自分</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+
+  <!-- Firebase SDKs -->
+  <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics-compat.js"></script>
+
+  <!-- DOMPurify for security -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"
+          integrity="sha384-tI5iS1oUqoQvYI7x+5h7oD8h4pP4VHjV4D2XqYF0h4R3j5nD2YQp5q2Y4F" crossorigin="anonymous"></script>
+
+  <script defer src="/js/app.js"></script>
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-blobs">
+    <div class="bg-blob"></div>
+    <div class="bg-blob"></div>
+    <div class="bg-blob"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- App Shell -->
+  <main class="app-shell" id="appShell">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <div class="logo-icon">🎨</div>
+        <span class="logo-text">Palette</span>
+      </div>
+    </header>
+
+    <!-- Step Container: Diagnosis -->
+    <section class="steps-container" id="stepsContainer">
+      <!-- Step 0: Welcome -->
+      <div class="step active" data-step="0">
+        <div class="hero">
+          <h1>色で見つける<br>本当の自分</h1>
+          <p>たった30秒の質問に答えるだけで、<br>あなただけのカラーパレットがわかる。</p>
+          <button class="btn btn--primary btn--lg" onclick="P.startDiagnosis()" id="btnStart">
+            <span>✨</span> 診断をはじめる <span>✨</span>
+          </button>
+          <div style="margin-top:16px;font-size:11px;color:var(--c-text-soft)">
+            2,480,391人が診断済み
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1: Mood -->
+      <div class="step" data-step="1">
+        <div class="card card--glass">
+          <div class="step-title">いまの気分は？</div>
+          <div class="step-subtitle">直感で答えてね</div>
+          <div class="options-grid" id="moodOptions"></div>
+        </div>
+      </div>
+
+      <!-- Step 2: Time -->
+      <div class="step" data-step="2">
+        <div class="card card--glass">
+          <div class="step-title">好きな時間帯は？</div>
+          <div class="step-subtitle">一番落ち着く瞬間を選んで</div>
+          <div class="options-grid" id="timeOptions"></div>
+        </div>
+      </div>
+
+      <!-- Step 3: Vibe word -->
+      <div class="step" data-step="3">
+        <div class="card card--glass">
+          <div class="step-title">自分を一言で表すなら？</div>
+          <div class="step-subtitle">しっくりくる言葉を1つだけ</div>
+          <div class="options-grid" id="vibeOptions"></div>
+        </div>
+      </div>
+
+      <!-- Step 4: Color tone preference -->
+      <div class="step" data-step="4">
+        <div class="card card--glass">
+          <div class="step-title">惹かれる色のトーンは？</div>
+          <div class="step-subtitle">あなたの感覚で選んで</div>
+          <div class="options-grid" id="toneOptions"></div>
+        </div>
+      </div>
+
+      <!-- Step 5: Energy Level -->
+      <div class="step" data-step="5">
+        <div class="card card--glass">
+          <div class="step-title">今日のエネルギー</div>
+          <div class="step-subtitle">スライダーを動かしてね</div>
+          <div class="slider-group">
+            <input type="range" class="slider" id="energySlider" min="0" max="100" value="50" oninput="P.updateEnergy(this.value)">
+            <div class="slider-value" id="energyValue">🔥 50%</div>
+          </div>
+          <button class="btn btn--primary btn--block btn--lg" onclick="P.finishDiagnosis()" id="btnReveal">
+            <span>🔮</span> あなたの色をみる <span>🔮</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result Section (hidden by default) -->
+    <section class="result-section" id="resultSection">
+      <div class="card card--accent">
+        <h2 style="font-size:18px;font-weight:800;margin-bottom:20px;text-align:center">
+          ✨ あなたのパレット ✨
+        </h2>
+        <!-- Palette Strip -->
+        <div class="palette-strip" id="paletteStrip"></div>
+        <!-- Mood Label -->
+        <div class="palette-mood" id="paletteMood"></div>
+        <div class="palette-desc" id="paletteDesc"></div>
+        <div style="display:flex;gap:6px;justify-content:center;margin-top:16px;flex-wrap:wrap" id="paletteTags"></div>
+      </div>
+
+      <!-- Share Card Preview -->
+      <div class="share-card-preview" id="shareCardPreview">
+        <div class="share-card-inner">
+          <div class="share-card-title" id="shareTitle"></div>
+          <div class="share-card-subtitle">あなたにぴったりのカラーパレット</div>
+          <div class="share-card-palette" id="shareDots"></div>
+          <div class="share-card-url">palette.app</div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="action-row">
+        <button class="btn btn--primary" onclick="P.shareToX()" id="btnShareX">
+          <span>𝕏</span> Xでシェア
+        </button>
+        <button class="btn btn--secondary" onclick="P.copyColors()">
+          <span>📋</span> 色をコピー
+        </button>
+        <button class="btn btn--secondary" onclick="P.downloadCard()">
+          <span>📸</span> 保存
+        </button>
+      </div>
+      <div style="text-align:center;margin-top:12px">
+        <button class="btn btn--secondary btn--block" onclick="P.restartDiagnosis()">
+          <span>🔄</span> もう一度診断する
+        </button>
+      </div>
+    </section>
+
+    <!-- Community Gallery -->
+    <section class="card" style="margin-top:24px">
+      <h3 style="font-size:16px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px">
+        🌍 みんなのパレット
+        <span class="tag">人気</span>
+      </h3>
+      <div class="gallery-grid" id="galleryGrid">
+        <div style="text-align:center;padding:20px;grid-column:1/-1;color:var(--c-text-soft)">
+          <div class="spinner"></div>
+          読み込み中...
+        </div>
+      </div>
+    </section>
+
+    <!-- Premium Banner -->
+    <div class="premium-banner">
+      <h3>🎨 Palette Pro</h3>
+      <p>プレミアムパレットをCSS/PDFでエクスポート<br>広告非表示 + カスタムテーマ</p>
+      <button class="btn btn--primary" onclick="P.showPremiumModal()">
+        詳細を見る
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>© 2026 Palette — Made with ❤️ &amp; Color Psychology</p>
+      <p style="margin-top:4px">
+        <a href="#" onclick="P.showPrivacyModal()">プライバシー</a> ·
+        <a href="#" onclick="P.showTermsModal()">利用規約</a>
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- Modal Container -->
+  <div id="modalContainer"></div>
+
+</body>
+</html>
