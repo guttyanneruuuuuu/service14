@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /assets/og-debug
+Sitemap: https://service14.pages.dev/sitemap.xml

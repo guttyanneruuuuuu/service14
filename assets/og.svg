@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0815"/>
+      <stop offset="50%" stop-color="#1c0e3a"/>
+      <stop offset="100%" stop-color="#0a0815"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="30%" cy="40%" r="40%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity=".7"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="75%" cy="65%" r="35%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity=".6"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3" cx="60%" cy="20%" r="30%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aura" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset="30%" stop-color="#a78bfa" stop-opacity=".7"/>
+      <stop offset="70%" stop-color="#ec4899" stop-opacity=".4"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+  <rect width="1200" height="630" fill="url(#g3)"/>
+  <circle cx="900" cy="315" r="220" fill="url(#aura)"/>
+  <text x="80" y="240" fill="#c4b5fd" font-family="serif" font-size="22" letter-spacing="8">AURACLE</text>
+  <text x="80" y="340" fill="#fff" font-family="serif" font-size="84" font-weight="700">動くオーラで,</text>
+  <text x="80" y="430" fill="#fff" font-family="serif" font-size="84" font-weight="700" font-style="italic">あなたを見つける。</text>
+  <text x="80" y="500" fill="rgba(255,255,255,.7)" font-family="sans-serif" font-size="22">AIが13次元の感情から導く、世界に一つだけのアウラ</text>
+</svg>

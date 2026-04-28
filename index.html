@@ -2,202 +2,370 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-  <meta name="description" content="色であなたの気分を診断！美しいカラーパレットを生成してSNSでシェアしよう。Paletteは色彩心理学に基づいた新しい自分発見ツール。">
-  <meta name="theme-color" content="#6c5ce7">
-  <meta property="og:title" content="Palette - あなたの色を見つける診断">
-  <meta property="og:description" content="色であなたの気分を診断！美しいカラーパレットを生成してシェア">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+  <meta name="description" content="Auracle - AIがあなただけの動くオーラを生成。13次元の感情から導かれる、世界に一つだけのアウラ。毎日変わるDaily Auraで自分を発見。">
+  <meta name="theme-color" content="#0a0a14">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Auracle - 動くオーラで見つける本当の自分">
+  <meta property="og:description" content="AIが生成する世界に一つだけの動くオーラ。毎日変わるあなたのアウラを見つけよう。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="/assets/og-image.png">
+  <meta property="og:image" content="/assets/og.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://auracle.app">
+  <meta property="og:locale" content="ja_JP">
+
+  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Palette - あなたの色を見つける診断">
-  <meta name="twitter:description" content="色であなたの気分を診断！美しいカラーパレットを生成してシェア">
+  <meta name="twitter:title" content="Auracle - 動くオーラで見つける本当の自分">
+  <meta name="twitter:description" content="AIが生成する世界に一つだけの動くオーラ。">
+  <meta name="twitter:image" content="/assets/og.svg">
 
-  <title>Palette - 色で表現する本当の自分</title>
+  <!-- Security -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://www.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index,follow">
+
+  <title>Auracle — 動くオーラで見つける本当の自分</title>
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="/css/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
 
-  <!-- Firebase SDKs -->
-  <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-  <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-  <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics-compat.js"></script>
+  <!-- Favicon (purple aura) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='40' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23a78bfa'/%3E%3C/svg%3E">
 
-  <!-- DOMPurify for XSS protection -->
+  <!-- DOMPurify (XSS) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"
-          integrity="sha384-cwS6YdhLI7XS60eoDiC+egV0qHp8zI+Cms46R0nbn8JrmoAzV9uFL60etMZhAnSu" crossorigin="anonymous"></script>
+          integrity="sha384-cwS6YdhLI7XS60eoDiC+egV0qHp8zI+Cms46R0nbn8JrmoAzV9uFL60etMZhAnSu"
+          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
+  <!-- App -->
   <script defer src="/js/app.js"></script>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"Auracle",
+    "description":"AIが生成する動くオーラで自分を発見できる占い・自己分析サービス",
+    "applicationCategory":"LifestyleApplication",
+    "operatingSystem":"Any",
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}
+  }
+  </script>
 </head>
 <body>
 
-  <!-- Background -->
-  <div class="bg-blobs">
-    <div class="bg-blob"></div>
-    <div class="bg-blob"></div>
-    <div class="bg-blob"></div>
+  <!-- Animated Background -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-aurora bg-aurora--1"></div>
+    <div class="bg-aurora bg-aurora--2"></div>
+    <div class="bg-aurora bg-aurora--3"></div>
+    <div class="bg-grain"></div>
+    <canvas id="bgStars" class="bg-stars"></canvas>
   </div>
 
-  <!-- Toast Container -->
-  <div class="toast-container" id="toastContainer"></div>
+  <!-- Toast -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- App Shell -->
-  <main class="app-shell" id="appShell">
-
-    <!-- Header -->
-    <header class="app-header">
-      <div class="logo">
-        <div class="logo-icon">🎨</div>
-        <span class="logo-text">Palette</span>
-      </div>
-    </header>
-
-    <!-- Step Container: Diagnosis -->
-    <section class="steps-container" id="stepsContainer">
-      <!-- Step 0: Welcome -->
-      <div class="step active" data-step="0">
-        <div class="hero">
-          <h1>色で見つける<br>本当の自分</h1>
-          <p>たった30秒の質問に答えるだけで、<br>あなただけのカラーパレットがわかる。</p>
-          <button class="btn btn--primary btn--lg" onclick="P.startDiagnosis()" id="btnStart">
-            <span>✨</span> 診断をはじめる <span>✨</span>
-          </button>
-          <div style="margin-top:16px;font-size:11px;color:var(--c-text-soft)">
-            2,480,391人が診断済み
-          </div>
-        </div>
-      </div>
-
-      <!-- Step 1: Mood -->
-      <div class="step" data-step="1">
-        <div class="card card--glass">
-          <div class="step-title">いまの気分は？</div>
-          <div class="step-subtitle">直感で答えてね</div>
-          <div class="options-grid" id="moodOptions"></div>
-        </div>
-      </div>
-
-      <!-- Step 2: Time -->
-      <div class="step" data-step="2">
-        <div class="card card--glass">
-          <div class="step-title">好きな時間帯は？</div>
-          <div class="step-subtitle">一番落ち着く瞬間を選んで</div>
-          <div class="options-grid" id="timeOptions"></div>
-        </div>
-      </div>
-
-      <!-- Step 3: Vibe word -->
-      <div class="step" data-step="3">
-        <div class="card card--glass">
-          <div class="step-title">自分を一言で表すなら？</div>
-          <div class="step-subtitle">しっくりくる言葉を1つだけ</div>
-          <div class="options-grid" id="vibeOptions"></div>
-        </div>
-      </div>
-
-      <!-- Step 4: Color tone preference -->
-      <div class="step" data-step="4">
-        <div class="card card--glass">
-          <div class="step-title">惹かれる色のトーンは？</div>
-          <div class="step-subtitle">あなたの感覚で選んで</div>
-          <div class="options-grid" id="toneOptions"></div>
-        </div>
-      </div>
-
-      <!-- Step 5: Energy Level -->
-      <div class="step" data-step="5">
-        <div class="card card--glass">
-          <div class="step-title">今日のエネルギー</div>
-          <div class="step-subtitle">スライダーを動かしてね</div>
-          <div class="slider-group">
-            <input type="range" class="slider" id="energySlider" min="0" max="100" value="50" oninput="P.updateEnergy(this.value)">
-            <div class="slider-value" id="energyValue">🔥 50%</div>
-          </div>
-          <button class="btn btn--primary btn--block btn--lg" onclick="P.finishDiagnosis()" id="btnReveal">
-            <span>🔮</span> あなたの色をみる <span>🔮</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Result Section (hidden by default) -->
-    <section class="result-section" id="resultSection">
-      <div class="card card--accent">
-        <h2 style="font-size:18px;font-weight:800;margin-bottom:20px;text-align:center">
-          ✨ あなたのパレット ✨
-        </h2>
-        <!-- Palette Strip -->
-        <div class="palette-strip" id="paletteStrip"></div>
-        <!-- Mood Label -->
-        <div class="palette-mood" id="paletteMood"></div>
-        <div class="palette-desc" id="paletteDesc"></div>
-        <div style="display:flex;gap:6px;justify-content:center;margin-top:16px;flex-wrap:wrap" id="paletteTags"></div>
-      </div>
-
-      <!-- Share Card Preview -->
-      <div class="share-card-preview" id="shareCardPreview">
-        <div class="share-card-inner">
-          <div class="share-card-title" id="shareTitle"></div>
-          <div class="share-card-subtitle">あなたにぴったりのカラーパレット</div>
-          <div class="share-card-palette" id="shareDots"></div>
-          <div class="share-card-url">palette.app</div>
-        </div>
-      </div>
-
-      <!-- Actions -->
-      <div class="action-row">
-        <button class="btn btn--primary" onclick="P.shareToX()" id="btnShareX">
-          <span>𝕏</span> Xでシェア
+  <!-- Top Nav -->
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a href="#" class="brand" onclick="A.goHome();return false">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+            <defs>
+              <radialGradient id="brandGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff" stop-opacity=".95"/>
+                <stop offset="40%" stop-color="#a78bfa"/>
+                <stop offset="100%" stop-color="#ec4899"/>
+              </radialGradient>
+            </defs>
+            <circle cx="16" cy="16" r="13" fill="url(#brandGrad)"/>
+          </svg>
+        </span>
+        <span class="brand-name">Auracle</span>
+      </a>
+      <div class="topnav-actions">
+        <button class="nav-btn" onclick="A.openHistory()" aria-label="履歴">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         </button>
-        <button class="btn btn--secondary" onclick="P.copyColors()">
-          <span>📋</span> 色をコピー
-        </button>
-        <button class="btn btn--secondary" onclick="P.downloadCard()">
-          <span>📸</span> 保存
-        </button>
+        <button class="nav-btn nav-btn--pro" onclick="A.openPricing()">Pro</button>
       </div>
-      <div style="text-align:center;margin-top:12px">
-        <button class="btn btn--secondary btn--block" onclick="P.restartDiagnosis()">
-          <span>🔄</span> もう一度診断する
-        </button>
-      </div>
-    </section>
-
-    <!-- Community Gallery -->
-    <section class="card" style="margin-top:24px">
-      <h3 style="font-size:16px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px">
-        🌍 みんなのパレット
-        <span class="tag">人気</span>
-      </h3>
-      <div class="gallery-grid" id="galleryGrid">
-        <div style="text-align:center;padding:20px;grid-column:1/-1;color:var(--c-text-soft)">
-          <div class="spinner"></div>
-          読み込み中...
-        </div>
-      </div>
-    </section>
-
-    <!-- Premium Banner -->
-    <div class="premium-banner">
-      <h3>🎨 Palette Pro</h3>
-      <p>プレミアムパレットをCSS/PDFでエクスポート<br>広告非表示 + カスタムテーマ</p>
-      <button class="btn btn--primary" onclick="P.showPremiumModal()">
-        詳細を見る
-      </button>
     </div>
+  </nav>
 
-    <!-- Footer -->
-    <footer class="app-footer">
-      <p>© 2026 Palette — Made with ❤️ &amp; Color Psychology</p>
-      <p style="margin-top:4px">
-        <a href="#" onclick="P.showPrivacyModal()">プライバシー</a> ·
-        <a href="#" onclick="P.showTermsModal()">利用規約</a>
-      </p>
-    </footer>
+  <!-- Main -->
+  <main class="shell" id="shell">
+
+    <!-- ============== HOME ============== -->
+    <section class="view view--home" id="viewHome" data-view="home">
+
+      <div class="hero">
+        <div class="hero-eyebrow">
+          <span class="dot dot--live"></span>
+          <span id="liveCount">2,481,094</span> 人のオーラが生まれた
+        </div>
+
+        <h1 class="hero-title">
+          <span class="serif italic">あなただけの</span><br>
+          <span class="hero-grad">動くオーラ。</span>
+        </h1>
+
+        <p class="hero-sub">
+          AI が 13 次元の感情から導きだす、<br>
+          世界にひとつだけの「アウラ」。
+        </p>
+
+        <!-- Demo Aura Preview -->
+        <div class="hero-aura" id="heroAura" aria-hidden="true"></div>
+
+        <div class="hero-cta">
+          <button class="btn btn--primary btn--xl btn--shimmer" onclick="A.startQuiz()">
+            <span>オーラを生成する</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <button class="btn btn--ghost btn--xl" onclick="A.openDailyAura()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
+            <span>今日のオーラ</span>
+          </button>
+        </div>
+
+        <div class="hero-meta">
+          <div class="meta-item"><span class="meta-num">13</span><span class="meta-lab">次元</span></div>
+          <div class="meta-divider"></div>
+          <div class="meta-item"><span class="meta-num">∞</span><span class="meta-lab">パターン</span></div>
+          <div class="meta-divider"></div>
+          <div class="meta-item"><span class="meta-num">60秒</span><span class="meta-lab">で生成</span></div>
+        </div>
+      </div>
+
+      <!-- Featured Auras Marquee -->
+      <div class="marquee" id="marquee">
+        <div class="marquee-track" id="marqueeTrack" aria-hidden="true"></div>
+      </div>
+
+      <!-- Why Auracle -->
+      <section class="section">
+        <div class="section-eyebrow">独自テクノロジー</div>
+        <h2 class="section-title serif">なぜ <em>Auracle</em> か。</h2>
+        <div class="features">
+          <article class="feature card-glass">
+            <div class="feature-icon">⟁</div>
+            <h3>13次元 感情ベクトル</h3>
+            <p>独自のアルゴリズムが、あなたの回答を13次元の感情座標に変換。同じオーラは生成不可能。</p>
+          </article>
+          <article class="feature card-glass">
+            <div class="feature-icon">◍</div>
+            <h3>動くオーラ生成</h3>
+            <p>静止画ではなく、波打ち、揺らぎ、息づくオーラ。SVG＋数学曲線で滑らかに描画。</p>
+          </article>
+          <article class="feature card-glass">
+            <div class="feature-icon">☾</div>
+            <h3>Daily Aura</h3>
+            <p>あなたのID×日付から導く、毎日変わるオーラ。今日の自分を発見しよう。</p>
+          </article>
+          <article class="feature card-glass">
+            <div class="feature-icon">⚭</div>
+            <h3>Compatibility</h3>
+            <p>2人のオーラを重ねて相性スコアを算出。あの人との相性、見てみる？</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- How -->
+      <section class="section">
+        <div class="section-eyebrow">使い方</div>
+        <h2 class="section-title serif">3 stepで <em>あなた</em> を可視化。</h2>
+        <ol class="how">
+          <li class="how-step card-glass">
+            <span class="how-num">01</span>
+            <h4>感情を答える</h4>
+            <p>7つの直感クエスチョン。考えずに、感じるまま選んで。</p>
+          </li>
+          <li class="how-step card-glass">
+            <span class="how-num">02</span>
+            <h4>オーラが生成</h4>
+            <p>AIが13次元ベクトルを計算し、あなただけの動くオーラを描画。</p>
+          </li>
+          <li class="how-step card-glass">
+            <span class="how-num">03</span>
+            <h4>シェアする</h4>
+            <p>動くオーラ画像をX/Instagramにシェア。世界はあなたの色を待ってる。</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Pricing teaser -->
+      <section class="section pricing-teaser">
+        <div class="card-glass card-pricing">
+          <div class="pricing-eyebrow">Auracle Pro</div>
+          <h2 class="serif">もっと深く、<em>もっと自由に。</em></h2>
+          <p class="pricing-sub">高解像度書き出し、無制限履歴、カスタムオーラ、優先サポート。</p>
+          <div class="pricing-row">
+            <div class="price">
+              <span class="price-num">¥480</span>
+              <span class="price-unit">/月</span>
+            </div>
+            <button class="btn btn--primary" onclick="A.openPricing()">Proを見る</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="foot">
+        <div class="foot-brand">
+          <span class="brand-mark">
+            <svg viewBox="0 0 32 32" width="18" height="18"><circle cx="16" cy="16" r="13" fill="#a78bfa"/></svg>
+          </span>
+          Auracle
+        </div>
+        <div class="foot-links">
+          <a href="#" onclick="A.openLegal('privacy');return false">プライバシー</a>
+          <a href="#" onclick="A.openLegal('terms');return false">利用規約</a>
+          <a href="#" onclick="A.openLegal('about');return false">About</a>
+          <a href="#" onclick="A.openLegal('contact');return false">Contact</a>
+        </div>
+        <div class="foot-copy">© 2026 Auracle · made with care</div>
+      </footer>
+
+    </section>
+
+    <!-- ============== QUIZ ============== -->
+    <section class="view" id="viewQuiz" data-view="quiz" hidden>
+      <div class="quiz-shell">
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar" id="quizBar"></div>
+        </div>
+        <div class="quiz-counter" id="quizCounter">1 / 7</div>
+
+        <div class="quiz-card card-glass" id="quizCard">
+          <!-- dynamic content -->
+        </div>
+
+        <div class="quiz-actions">
+          <button class="btn btn--ghost" id="btnBack" onclick="A.quizBack()">← 戻る</button>
+          <button class="btn btn--ghost" id="btnSkip" onclick="A.quizSkip()" hidden>スキップ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== GENERATING ============== -->
+    <section class="view view--gen" id="viewGen" data-view="gen" hidden>
+      <div class="gen-stage">
+        <div class="gen-aura" id="genAuraStage"></div>
+        <div class="gen-status">
+          <div class="gen-line" id="genLine">感情ベクトルを計算中…</div>
+          <div class="gen-progress">
+            <div class="gen-progress-bar" id="genBar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== RESULT ============== -->
+    <section class="view view--result" id="viewResult" data-view="result" hidden>
+      <div class="result-shell">
+
+        <div class="result-eyebrow" id="resultEyebrow">YOUR AURA</div>
+        <h1 class="result-name serif" id="resultName">—</h1>
+        <p class="result-tag" id="resultTag">—</p>
+
+        <!-- Aura Stage -->
+        <div class="result-stage">
+          <div class="result-aura" id="resultAura"></div>
+        </div>
+
+        <!-- Description -->
+        <div class="result-desc card-glass" id="resultDesc"></div>
+
+        <!-- Vector dimensions -->
+        <div class="dimensions card-glass">
+          <div class="dim-title">あなたのオーラ構成</div>
+          <div class="dim-list" id="dimList"></div>
+        </div>
+
+        <!-- Tags -->
+        <div class="result-tags" id="resultTags"></div>
+
+        <!-- Actions -->
+        <div class="result-actions">
+          <button class="btn btn--primary btn--lg btn--shimmer" onclick="A.shareToX()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            Xでシェア
+          </button>
+          <button class="btn btn--ghost btn--lg" onclick="A.downloadAura()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+            保存
+          </button>
+          <button class="btn btn--ghost btn--lg" onclick="A.openMatch()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg>
+            相性をみる
+          </button>
+        </div>
+
+        <button class="link-restart" onclick="A.restart()">もう一度生成する</button>
+
+        <!-- Pro upsell -->
+        <div class="upsell card-glass">
+          <div class="upsell-tag">Auracle Pro</div>
+          <h3>高解像度4K で書き出し</h3>
+          <p>Pro 限定：透過 PNG / 4K WebM / カスタム背景 / 履歴無制限</p>
+          <button class="btn btn--primary" onclick="A.openPricing()">Proを試す</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== DAILY ============== -->
+    <section class="view view--daily" id="viewDaily" data-view="daily" hidden>
+      <div class="daily-shell">
+        <div class="daily-eyebrow" id="dailyDate">—</div>
+        <h1 class="daily-title serif">今日のオーラ</h1>
+        <div class="daily-stage">
+          <div class="result-aura" id="dailyAura"></div>
+        </div>
+        <p class="daily-msg" id="dailyMsg">—</p>
+        <div class="daily-actions">
+          <button class="btn btn--primary" onclick="A.shareDailyToX()">Xでシェア</button>
+          <button class="btn btn--ghost" onclick="A.goHome()">戻る</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== MATCH ============== -->
+    <section class="view view--match" id="viewMatch" data-view="match" hidden>
+      <div class="match-shell">
+        <h1 class="serif match-title">Aura Compatibility</h1>
+        <p class="match-sub">相手のオーラID（または名前）を入力してください</p>
+        <div class="match-form card-glass">
+          <input type="text" class="input" id="matchInput" placeholder="例: yumi / @username / オーラID" maxlength="40" autocomplete="off">
+          <button class="btn btn--primary btn--block" onclick="A.runMatch()">相性を計算する</button>
+        </div>
+        <div class="match-result" id="matchResult" hidden></div>
+        <button class="link-restart" onclick="A.goHome()">ホームへ</button>
+      </div>
+    </section>
 
   </main>
 
-  <!-- Modal Container -->
-  <div id="modalContainer"></div>
+  <!-- Modal -->
+  <div class="modal-stage" id="modalStage" hidden>
+    <div class="modal-bg" onclick="A.closeModal()"></div>
+    <div class="modal-card card-glass" id="modalCard" role="dialog" aria-modal="true">
+      <button class="modal-close" onclick="A.closeModal()" aria-label="閉じる">×</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
 
 </body>
 </html>
